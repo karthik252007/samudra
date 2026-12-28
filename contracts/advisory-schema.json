@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://samudra-saathi.local/contracts/advisory-schema.json",
+  "title": "SamudraSaathiAdvisory",
+  "description": "Strict shared contract for normalized Samudra Saathi fishing advisory output across web backend, frontend, and offline Android clients.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "verdict",
+    "harbor",
+    "validWindow",
+    "zone",
+    "oceanState",
+    "fuel",
+    "summary",
+    "language",
+    "dataSource",
+    "generatedAt"
+  ],
+  "properties": {
+    "verdict": {
+      "type": "string",
+      "enum": ["GO", "CAUTION", "STAY"],
+      "description": "Deterministic safety verdict derived from ocean state and cyclone alerts."
+    },
+    "harbor": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Departure harbor display name."
+    },
+    "validWindow": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Forecast or advisory applicability window."
+    },
+    "zone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "lat",
+        "lon",
+        "bearingDeg",
+        "direction",
+        "distanceKm",
+        "distanceNm",
+        "species"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "lon": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "bearingDeg": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 360
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "N",
+            "NNE",
+            "NE",
+            "ENE",
+            "E",
+            "ESE",
+            "SE",
+            "SSE",
+            "S",
+            "SSW",
+            "SW",
+            "WSW",
+            "W",
+            "WNW",
+            "NW",
+            "NNW"
+          ]
+        },
+        "distanceKm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "distanceNm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "species": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "oceanState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "waveHeightM",
+        "windSpeedMs",
+        "swellHeightM",
+        "sstC"
+      ],
+      "properties": {
+        "waveHeightM": {
+          "type": "number",
+          "minimum": 0
+        },
+        "windSpeedMs": {
+          "type": "number",
+          "minimum": 0
+        },
+        "swellHeightM": {
+          "type": "number",
+          "minimum": 0
+        },
+        "sstC": {
+          "type": "number",
+          "minimum": -5,
+          "maximum": 45
+        }
+      }
+    },
+    "fuel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "liters",
+        "costInr",
+        "ratePerLiterInr",
+        "labelType"
+      ],
+      "properties": {
+        "liters": {
+          "type": "number",
+          "minimum": 0
+        },
+        "costInr": {
+          "type": "number",
+          "minimum": 0
+        },
+        "ratePerLiterInr": {
+          "type": "number",
+          "minimum": 0
+        },
+        "labelType": {
+          "type": "string",
+          "enum": ["fuelEstimate", "fuelSaved"]
+        }
+      }
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "type": "string",
+      "enum": ["en", "te", "ta", "ml", "hi"]
+    },
+    "dataSource": {
+      "type": "string",
+      "enum": ["live", "cached", "mock"]
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "minLength": 1
+    }
+  }
+}
