@@ -1,0 +1,15 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Never commit on-device LLM model weights (~2.6 GB)
+*.litertlm
+*.task
+*.bin
