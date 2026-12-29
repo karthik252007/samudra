@@ -2,7 +2,12 @@ node_modules/
 build/
 dist/
 coverage/
+models/
+server.js
+.antigravity/
+.vscode/
 .DS_Store
 *.log
+.env
 .env*
 !.env.example
