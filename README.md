@@ -4,6 +4,11 @@
 
 ---
 
+## Live Demo
+
+- **Web App (Google Cloud Run):** https://samudra-saathi-93618629318.asia-south1.run.app
+  
+
 ## Key Features
 
 - **GO / CAUTION / STAY Advisory Card:** Single high-contrast decision card with nearest Potential Fishing Zone (PFZ) bearing, distance, wave/wind/swell state, and round-trip fuel estimate (₹104.11/L) plus fuel-saved tracking for `STAY` days.
